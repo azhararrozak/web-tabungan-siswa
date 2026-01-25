@@ -63,6 +63,12 @@ export default async function AdminLayout({
             >
               👥 User Management
             </Link>
+            <Link
+              href="/admin/classes"
+              className="block rounded-lg px-3 py-2 transition hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            >
+              🎓 Manajemen Kelas
+            </Link>
           </div>
         </aside>
 

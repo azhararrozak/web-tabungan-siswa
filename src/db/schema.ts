@@ -6,6 +6,7 @@ import {
   boolean,
   index,
   uniqueIndex,
+  integer,
 } from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
@@ -140,11 +141,50 @@ export const invitation = pgTable(
   ],
 );
 
+export const classGroup = pgTable("class_group", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  teacherId: text("teacher_id").references(() => user.id),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date())
+    .notNull(),
+});
+
+export const student = pgTable("student", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  nis: text("nis").unique(),
+  gender: text("gender"),
+  classId: text("class_id")
+    .notNull()
+    .references(() => classGroup.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date())
+    .notNull(),
+});
+
+export const transaction = pgTable("transaction", {
+  id: text("id").primaryKey(),
+  studentId: text("student_id")
+    .notNull()
+    .references(() => student.id, { onDelete: "cascade" }),
+  amount: integer("amount").notNull(),
+  type: text("type").notNull(),
+  description: text("description"),
+  date: timestamp("date").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const userRelations = relations(user, ({ many }) => ({
   sessions: many(session),
   accounts: many(account),
   members: many(member),
   invitations: many(invitation),
+  classes: many(classGroup),
 }));
 
 export const sessionRelations = relations(session, ({ one }) => ({
@@ -185,5 +225,28 @@ export const invitationRelations = relations(invitation, ({ one }) => ({
   user: one(user, {
     fields: [invitation.inviterId],
     references: [user.id],
+  }),
+}));
+
+export const classGroupRelations = relations(classGroup, ({ one, many }) => ({
+  teacher: one(user, {
+    fields: [classGroup.teacherId],
+    references: [user.id],
+  }),
+  students: many(student),
+}));
+
+export const studentRelations = relations(student, ({ one, many }) => ({
+  class: one(classGroup, {
+    fields: [student.classId],
+    references: [classGroup.id],
+  }),
+  transactions: many(transaction),
+}));
+
+export const transactionRelations = relations(transaction, ({ one }) => ({
+  student: one(student, {
+    fields: [transaction.studentId],
+    references: [student.id],
   }),
 }));
