@@ -7,6 +7,7 @@ import { ArrowLeft, Plus, Wallet } from "lucide-react";
 import Link from "next/link";
 import { AddStudentDialog } from "@/components/savings/add-student-dialog";
 import { AddTransactionDialog } from "@/components/savings/add-transaction-dialog";
+import { AssignTeacherDialog } from "@/components/savings/assign-teacher-dialog";
 
 async function getClassData(id: string) {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -68,7 +69,16 @@ export default async function ClassDetailPage({
             </p>
           </div>
         </div>
-        <AddStudentDialog classId={params.id} />
+        <div className="flex items-center gap-2">
+          {session.user.role === "admin" && (
+            <AssignTeacherDialog
+              classId={params.id}
+              className={classData.name}
+              currentTeacherId={classData.teacherId}
+            />
+          )}
+          <AddStudentDialog classId={params.id} />
+        </div>
       </div>
 
       {/* Stats */}

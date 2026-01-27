@@ -28,7 +28,8 @@ export async function GET() {
         orderBy: (classes, { asc }) => [asc(classes.name)],
       });
     } else {
-      // Teacher sees only their classes
+      // Any user (including those with role='user') sees classes where they are assigned as teacher
+      // This allows teachers to see their classes even if their role is not explicitly 'teacher'
       classes = await db.query.classGroup.findMany({
         where: eq(classGroup.teacherId, session.user.id),
         with: {
