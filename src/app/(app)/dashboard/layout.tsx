@@ -58,6 +58,12 @@ export default async function DashboardLayout({
               📊 Kelas Saya
             </Link>
             <Link
+              href="/dashboard/my-students"
+              className="block rounded-lg px-3 py-2 transition hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            >
+              👥 Daftar Siswa
+            </Link>
+            <Link
               href="/dashboard/students"
               className="block rounded-lg px-3 py-2 transition hover:bg-zinc-100 dark:hover:bg-zinc-800"
             >

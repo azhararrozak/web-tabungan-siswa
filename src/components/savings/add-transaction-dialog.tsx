@@ -41,24 +41,55 @@ export function AddTransactionDialog({
   });
   const router = useRouter();
 
+  // Format number with thousand separators
+  const formatRupiah = (value: string): string => {
+    // Remove non-numeric characters
+    const numbers = value.replace(/\D/g, "");
+    if (!numbers) return "";
+
+    // Format with thousand separators
+    return new Intl.NumberFormat("id-ID").format(parseInt(numbers));
+  };
+
+  // Parse formatted rupiah back to number
+  const parseRupiah = (value: string): number => {
+    const numbers = value.replace(/\D/g, "");
+    return numbers ? parseInt(numbers) : 0;
+  };
+
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formatted = formatRupiah(e.target.value);
+    setFormData({ ...formData, amount: formatted });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     try {
+      const amountValue = parseRupiah(formData.amount);
+
+      if (amountValue <= 0) {
+        toast.error("Jumlah harus lebih dari 0");
+        setLoading(false);
+        return;
+      }
+
       const res = await fetch("/api/transactions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           studentId,
-          amount: parseInt(formData.amount),
+          amount: amountValue,
           type: formData.type,
           description: formData.description || undefined,
         }),
       });
 
+      const data = await res.json();
+
       if (!res.ok) {
-        throw new Error("Failed to add transaction");
+        throw new Error(data.error || "Failed to add transaction");
       }
 
       toast.success("Transaksi berhasil ditambahkan!");
@@ -66,7 +97,9 @@ export function AddTransactionDialog({
       setFormData({ amount: "", type: "deposit", description: "" });
       router.refresh();
     } catch (error) {
-      toast.error("Gagal menambahkan transaksi");
+      const errorMessage =
+        error instanceof Error ? error.message : "Gagal menambahkan transaksi";
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -107,17 +140,23 @@ export function AddTransactionDialog({
             </div>
             <div className="grid gap-2">
               <Label htmlFor="amount">Jumlah (Rp)*</Label>
-              <Input
-                id="amount"
-                type="number"
-                min="1"
-                placeholder="Contoh: 10000"
-                value={formData.amount}
-                onChange={(e) =>
-                  setFormData({ ...formData, amount: e.target.value })
-                }
-                required
-              />
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                  Rp
+                </span>
+                <Input
+                  id="amount"
+                  type="text"
+                  placeholder="0"
+                  value={formData.amount}
+                  onChange={handleAmountChange}
+                  className="pl-10"
+                  required
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Contoh: 10.000 atau 500.000
+              </p>
             </div>
             <div className="grid gap-2">
               <Label htmlFor="description">Keterangan (Opsional)</Label>
