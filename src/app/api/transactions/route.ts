@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { db } from "@/db";
-import { transaction, student } from "@/db/schema";
-import { eq, desc } from "drizzle-orm";
+import { transaction } from "@/db/schema";
 
 export async function GET(request: Request) {
   try {

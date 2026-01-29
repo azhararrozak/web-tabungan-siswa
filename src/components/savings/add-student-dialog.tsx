@@ -57,6 +57,7 @@ export function AddStudentDialog({ classId }: { classId: string }) {
       setFormData({ name: "", nis: "", gender: "" });
       router.refresh();
     } catch (error) {
+      console.error("Error adding student:", error);
       toast.error("Gagal menambahkan siswa");
     } finally {
       setLoading(false);

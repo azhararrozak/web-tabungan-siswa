@@ -62,6 +62,7 @@ export function AssignTeacherDialog({
       const data = await res.json();
       setUsers(data.users || []);
     } catch (error) {
+      console.error("Error fetching users:", error);
       toast.error("Gagal memuat daftar pengguna");
     }
   };
@@ -87,6 +88,7 @@ export function AssignTeacherDialog({
       setOpen(false);
       router.refresh();
     } catch (error) {
+      console.error("Error assigning teacher:", error);
       toast.error("Gagal menugaskan wali kelas");
     } finally {
       setLoading(false);

@@ -61,6 +61,7 @@ export default function RekapPage() {
       const rekapData = await rekapRes.json();
       setStudents(rekapData.students || []);
     } catch (error) {
+      console.error("Error fetching data:", error);
       toast.error("Gagal memuat data rekap");
     } finally {
       setLoading(false);
@@ -97,6 +98,7 @@ export default function RekapPage() {
 
       toast.success("Rekap data berhasil diunduh!");
     } catch (error) {
+      console.error("Error exporting data:", error);
       toast.error("Gagal mengunduh rekap data");
     } finally {
       setExporting(false);

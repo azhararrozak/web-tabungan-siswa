@@ -9,6 +9,14 @@ import { AddStudentDialog } from "@/components/savings/add-student-dialog";
 import { AddTransactionDialog } from "@/components/savings/add-transaction-dialog";
 import { AssignTeacherDialog } from "@/components/savings/assign-teacher-dialog";
 
+interface Student {
+  id: string;
+  name: string;
+  nis: string | null;
+  balance: number;
+  transactions?: unknown[];
+}
+
 async function getClassData(id: string) {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
   const res = await fetch(`${baseUrl}/api/classes/${id}`, {
@@ -49,7 +57,7 @@ export default async function ClassDetailPage({
 
   const classData = data.class;
   const totalBalance = classData.students.reduce(
-    (acc: number, student: any) => acc + student.balance,
+    (acc: number, student: Student) => acc + student.balance,
     0,
   );
 
@@ -143,7 +151,7 @@ export default async function ClassDetailPage({
             </div>
           ) : (
             <div className="space-y-2">
-              {classData.students.map((student: any) => (
+              {classData.students.map((student: Student) => (
                 <div
                   key={student.id}
                   className="flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-muted/50"

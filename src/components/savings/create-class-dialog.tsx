@@ -43,6 +43,7 @@ export function CreateClassDialog() {
       setName("");
       router.refresh();
     } catch (error) {
+      console.error("Error creating class:", error);
       toast.error("Gagal membuat kelas");
     } finally {
       setLoading(false);

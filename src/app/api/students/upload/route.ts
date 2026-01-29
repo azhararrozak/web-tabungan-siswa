@@ -149,7 +149,7 @@ export async function POST(request: Request) {
     }
 
     // Parse the Excel/CSV file
-    let students: any[];
+    let students: StudentRow[];
     try {
       students = await parseExcelFile(file);
     } catch (error) {

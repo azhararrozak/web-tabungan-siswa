@@ -52,6 +52,7 @@ export function StudentTransactionsDialog({
     if (open) {
       fetchTransactions();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const fetchTransactions = async () => {
@@ -62,6 +63,7 @@ export function StudentTransactionsDialog({
       const data = await res.json();
       setTransactions(data.transactions || []);
     } catch (error) {
+      console.error("Error fetching transactions:", error);
       toast.error("Gagal memuat riwayat transaksi");
     } finally {
       setLoading(false);
@@ -83,6 +85,7 @@ export function StudentTransactionsDialog({
       fetchTransactions();
       router.refresh();
     } catch (error) {
+      console.error("Error deleting transaction:", error);
       toast.error("Gagal menghapus transaksi");
     }
   };

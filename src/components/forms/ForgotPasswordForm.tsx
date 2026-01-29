@@ -16,7 +16,6 @@ import { useForm } from "react-hook-form";
 import * as z from "zod";
 
 import { toast } from "sonner";
-import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 
 const formSchema = z.object({
