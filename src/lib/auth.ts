@@ -8,7 +8,7 @@ import { Resend } from "resend";
 import ResetPasswordEmail from "@/components/emails/ResetPassword";
 import VerifyEmail from "@/components/emails/EmailVerification";
 
-const resend = new Resend(process.env.RESEND_API_KEY as string);
+const resend = new Resend(process.env.RESEND_API_KEY || "re_dummy_key");
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL as string,
