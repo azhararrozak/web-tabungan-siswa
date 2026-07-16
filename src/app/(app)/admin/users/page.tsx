@@ -32,7 +32,7 @@ const AdminUsersPage = async () => {
 
   const hasAccess = await auth.api.userHasPermission({
     headers: await headers(),
-    body: { permission: { user: ["list"] } },
+    body: { permissions: { user: ["list"] } },
   });
 
   if (!hasAccess.success) {
