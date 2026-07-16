@@ -296,7 +296,7 @@ export default async function DashboardPage() {
                 (cls: {
                   id: string;
                   name: string;
-                  teacher?: { name: string; id: string };
+                  teacher?: { name: string; id: string } | null;
                   teacherId?: string | null;
                 }) => (
                   <Link key={cls.id} href={`/dashboard/class/${cls.id}`}>
